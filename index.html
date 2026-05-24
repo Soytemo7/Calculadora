@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora básica</title>
+
+    <style>
+        /* Selector de elemento */
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #dfe6e9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Selector de clase */
+        .calculadora{
+            background-color: #2d3436;
+            padding: 20px;
+            border-radius: 15px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+        }
+
+        h1{
+            color: white;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        /* Selector de id */
+        #pantalla{
+            width: 95%;
+            height: 50px;
+            margin-bottom: 15px;
+            font-size: 24px;
+            text-align: right;
+            padding-right: 10px;
+            border: 2px solid #636e72;
+            border-radius: 10px;
+            background-color: #ffffff;
+            color: #2d3436;
+        }
+
+        .botones{
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button{
+            height: 60px;
+            font-size: 20px;
+            border: 2px solid #636e72;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #b2bec3;
+            color: #2d3436;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background-color: #74b9ff;
+            color: white;
+        }
+
+        .operador{
+            background-color: #fdcb6e;
+        }
+
+        .igual{
+            background-color: #00b894;
+            color: white;
+        }
+
+        .limpiar{
+            background-color: #d63031;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculadora">
+        <h1>Calculadora básica</h1>
+
+        <input type="text" id="pantalla" disabled>
+
+        <div class="botones">
+            <button onclick="agregarNumero('7')">7</button>
+            <button onclick="agregarNumero('8')">8</button>
+            <button onclick="agregarNumero('9')">9</button>
+            <button class="operador" onclick="agregarOperador('/')">÷</button>
+
+            <button onclick="agregarNumero('4')">4</button>
+            <button onclick="agregarNumero('5')">5</button>
+            <button onclick="agregarNumero('6')">6</button>
+            <button class="operador" onclick="agregarOperador('*')">×</button>
+
+            <button onclick="agregarNumero('1')">1</button>
+            <button onclick="agregarNumero('2')">2</button>
+            <button onclick="agregarNumero('3')">3</button>
+            <button class="operador" onclick="agregarOperador('-')">−</button>
+
+            <button onclick="agregarNumero('0')">0</button>
+            <button class="limpiar" onclick="limpiarPantalla()">C</button>
+            <button class="igual" onclick="calcularResultado()">=</button>
+            <button class="operador" onclick="agregarOperador('+')">+</button>
+        </div>
+    </div>
+
+    <script>
+        let operacion = "";
+
+        function agregarNumero(numero){
+            operacion += numero;
+            document.getElementById("pantalla").value = operacion;
+        }
+
+        function agregarOperador(operador){
+            operacion += operador;
+            document.getElementById("pantalla").value = operacion;
+        }
+
+        function calcularResultado(){
+            try{
+                operacion = eval(operacion).toString();
+                document.getElementById("pantalla").value = operacion;
+            }catch(error){
+                document.getElementById("pantalla").value = "Error";
+            }
+        }
+
+        function limpiarPantalla(){
+            operacion = "";
+            document.getElementById("pantalla").value = "";
+        }
+    </script>
+
+</body>
+</html>
